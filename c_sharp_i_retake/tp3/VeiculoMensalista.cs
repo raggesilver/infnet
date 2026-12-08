@@ -16,4 +16,6 @@ public class VeiculoMensalista : Veiculo
   }
 
   public override double CalcularValorPago() => _monthlyFee;
+
+  public override string ObterStatus() => $"[Mensalista] {base.ObterStatus()}";
 }

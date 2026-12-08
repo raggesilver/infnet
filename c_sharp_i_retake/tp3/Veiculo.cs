@@ -1,6 +1,6 @@
 namespace Estacionamento.Models;
 
-public abstract class Veiculo
+public abstract class Veiculo : IMonitoravel
 {
   protected Veiculo(string placa, DateTime horarioEntrada, string tipo, int minutosPermanencia)
   {
@@ -16,4 +16,7 @@ public abstract class Veiculo
   public int MinutosPermanencia { get; }
 
   public abstract double CalcularValorPago();
+
+  public virtual string ObterStatus() =>
+    $"{Tipo} {Placa}: entrada em {HorarioEntrada:dd/MM/yyyy HH:mm}, permanência de {MinutosPermanencia} min.";
 }

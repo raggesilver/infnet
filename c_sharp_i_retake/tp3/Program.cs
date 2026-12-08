@@ -53,5 +53,23 @@ internal static class Program
     }
 
     Console.WriteLine($"Receita total: {revenue:C2}");
+
+    Console.WriteLine("\nExercício 4 — Entidades monitoráveis");
+    PrintStatus(departed[0]);
+    PrintStatus(new Reserva("KLM8N90", 12, entryTime.AddDays(1)));
+    PrintStatus("um texto qualquer");
+  }
+
+  private static void PrintStatus(object entity)
+  {
+    if (entity is IMonitoravel)
+    {
+      IMonitoravel? monitored = entity as IMonitoravel;
+      Console.WriteLine(monitored!.ObterStatus());
+    }
+    else
+    {
+      Console.WriteLine($"O tipo {entity.GetType().Name} não é monitorável.");
+    }
   }
 }

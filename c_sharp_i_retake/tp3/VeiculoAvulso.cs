@@ -20,4 +20,6 @@ public class VeiculoAvulso : Veiculo
     int startedHours = MinutosPermanencia / 60 + (MinutosPermanencia % 60 > 0 ? 1 : 0);
     return startedHours * _hourlyRate;
   }
+
+  public override string ObterStatus() => $"[Avulso] {base.ObterStatus()}";
 }
