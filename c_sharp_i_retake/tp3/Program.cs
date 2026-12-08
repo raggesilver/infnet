@@ -137,6 +137,12 @@ internal static class Program
     };
 
     PrintOccupancy(occupancy);
+
+    Console.WriteLine("\nExercício 11 — Posição da vaga");
+    var original = new PosicaoVaga(1, 7);
+    PosicaoVaga moved = original with { SpotNumber = 8 };
+    Console.WriteLine($"Original: andar {original.Floor}, vaga {original.SpotNumber}");
+    Console.WriteLine($"Cópia alterada: andar {moved.Floor}, vaga {moved.SpotNumber}");
   }
 
   private static void PrintStatus(object entity)
