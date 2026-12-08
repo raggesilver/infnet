@@ -16,3 +16,17 @@ Sort recebe a regra de comparação e Find recebe a condição de busca. Como
 cada regra é curta e usada em um único lugar, escrevê-la junto da chamada
 evita criar um método nomeado só para isso e deixa o critério visível. Ela
 também pode capturar variáveis locais, como o valor mínimo da busca.
+
+Exercício 7 — Formas de passar comportamento
+
+Herança com override é adequada quando tipos da mesma família compartilham
+dados e cada um precisa da sua versão de uma operação: VeiculoAvulso e
+VeiculoMensalista são veículos e calculam CalcularValorPago de formas
+diferentes. Uma interface é melhor quando tipos sem relação de herança
+precisam cumprir o mesmo contrato: Veiculo e Reserva implementam
+IMonitoravel, e um painel pode consultar os dois com ObterStatus sem saber o
+que são. Delegates e eventos servem para entregar um comportamento como
+valor, sem criar um tipo para ele: Func<Veiculo, bool> troca o critério do
+filtro em uma linha, e o evento SaidaRegistrada deixa a Portaria, ou um
+futuro painel de faturamento, reagir à saída sem que Veiculo conheça quem
+está ouvindo.

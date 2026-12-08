@@ -82,6 +82,23 @@ internal static class Program
     {
       vehicle.RegistrarSaida();
     }
+
+    Console.WriteLine("\nExercício 7 — Filtro e log");
+    Action<string> log = message => Console.WriteLine($"[LOG] {message}");
+    double filterThreshold = 20;
+    Func<Veiculo, bool> isExpensiveHourly =
+      vehicle => vehicle is VeiculoAvulso && vehicle.CalcularValorPago() > filterThreshold;
+
+    log($"Filtrando avulsos com valor acima de {filterThreshold:C2}.");
+    List<Veiculo> selected = Filter(departed, isExpensiveHourly);
+    log($"Veículos encontrados: {string.Join(", ", selected.Select(vehicle => vehicle.Placa))}.");
+
+    var loggedGate = new Portaria(log);
+    foreach (Veiculo vehicle in selected)
+    {
+      loggedGate.Observe(vehicle);
+      vehicle.RegistrarSaida();
+    }
   }
 
   private static void PrintStatus(object entity)
@@ -96,4 +113,7 @@ internal static class Program
       Console.WriteLine($"O tipo {entity.GetType().Name} não é monitorável.");
     }
   }
+
+  private static List<Veiculo> Filter(List<Veiculo> vehicles, Func<Veiculo, bool> criterion) =>
+    vehicles.Where(criterion).ToList();
 }
