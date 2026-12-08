@@ -127,6 +127,16 @@ internal static class Program
         ? $"\"{input}\": {minutes} minutos."
         : $"\"{input}\": valor inválido.");
     }
+
+    Console.WriteLine("\nExercício 10 — Ocupação por andar");
+    bool[,] occupancy =
+    {
+      { true, false, true, true, false, false },
+      { false, false, true, false, false, false },
+      { true, true, true, true, false, true }
+    };
+
+    PrintOccupancy(occupancy);
   }
 
   private static void PrintStatus(object entity)
@@ -147,4 +157,27 @@ internal static class Program
 
   private static bool TentarConverterMinutos(string input, out int minutes) =>
     int.TryParse(input, out minutes);
+
+  private static void PrintOccupancy(bool[,] occupancy)
+  {
+    int total = 0;
+
+    for (int floor = 0; floor < occupancy.GetLength(0); floor++)
+    {
+      int floorTotal = 0;
+
+      for (int spot = 0; spot < occupancy.GetLength(1); spot++)
+      {
+        if (occupancy[floor, spot])
+        {
+          floorTotal++;
+        }
+      }
+
+      total += floorTotal;
+      Console.WriteLine($"Vagas ocupadas no andar {floor + 1}: {floorTotal}");
+    }
+
+    Console.WriteLine($"Total de vagas ocupadas: {total}");
+  }
 }
