@@ -30,3 +30,11 @@ valor, sem criar um tipo para ele: Func<Veiculo, bool> troca o critério do
 filtro em uma linha, e o evento SaidaRegistrada deixa a Portaria, ou um
 futuro painel de faturamento, reagir à saída sem que Veiculo conheça quem
 está ouvindo.
+
+Exercício 9 — Padrão TryXxx
+
+Um valor mal digitado na planilha é uma situação esperada, que o retorno bool
+representa como parte normal do fluxo, obrigando quem chama a tratar os dois
+casos. Lançar e capturar exceções custa mais, por causa da criação do objeto
+e do rastreamento de pilha, e mistura erros previsíveis com falhas realmente
+excepcionais.

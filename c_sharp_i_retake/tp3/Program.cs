@@ -117,6 +117,16 @@ internal static class Program
     {
       Console.WriteLine("Tentativa de registro concluída.");
     }
+
+    Console.WriteLine("\nExercício 9 — Importação de minutos");
+    string[] inputs = ["135", "duas horas", ""];
+
+    foreach (string input in inputs)
+    {
+      Console.WriteLine(TentarConverterMinutos(input, out int minutes)
+        ? $"\"{input}\": {minutes} minutos."
+        : $"\"{input}\": valor inválido.");
+    }
   }
 
   private static void PrintStatus(object entity)
@@ -134,4 +144,7 @@ internal static class Program
 
   private static List<Veiculo> Filter(List<Veiculo> vehicles, Func<Veiculo, bool> criterion) =>
     vehicles.Where(criterion).ToList();
+
+  private static bool TentarConverterMinutos(string input, out int minutes) =>
+    int.TryParse(input, out minutes);
 }
