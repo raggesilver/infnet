@@ -1,0 +1,51 @@
+TP3 — Paulo Queiroz
+
+Como compilar e executar
+========================
+
+De dentro da pasta de cada exercício:
+
+  javac *.java
+  java Main
+
+
+Exercício 3
+===========
+
+Um comentário depende de quem cria a subclasse lê-lo e lembrar de segui-lo, e o código
+compila normalmente se isso não acontecer. Com o método abstrato, o compilador recusa
+qualquer subclasse concreta que não implemente calcularCustoTotal, então o esquecimento
+aparece antes de o sistema rodar. Isso também garante que todo objeto referenciado como
+Pedido sabe calcular o próprio custo, mesmo em tipos criados por outras pessoas no futuro.
+
+
+Exercício 6
+===========
+
+Copiar os atributos de rastreamento em cada classe repetiria a mesma lógica em três
+lugares, e qualquer mudança no histórico teria que ser feita em todos eles. Uma superclasse
+comum de rastreamento evitaria a cópia, mas PedidoPadrao e PedidoExpresso já estendem
+Pedido e o Java só permite uma superclasse; a saída seria fazer Pedido herdar dela, o que
+amarra o pedido ao rastreamento e força Devolucao a uma relação "é um" que não existe no
+negócio. A interface Rastreavel define apenas o contrato, permitindo tratar pedidos e
+devoluções da mesma forma sem parentesco entre eles, mas sozinha não reaproveita código. A
+composição com HistoricoRastreamento completa a solução: cada classe "tem um" histórico e
+delega a ele, a lógica fica em um único lugar e pode evoluir sem alterar a hierarquia, e
+novos tipos rastreáveis só precisam compor o objeto e implementar a interface.
+
+
+Exercício 8
+===========
+
+O try-with-resources aceita recursos que implementam AutoCloseable e chama close()
+automaticamente na saída do bloco, seja ela normal ou por exceção, antes de qualquer catch
+externo ser executado. Na demonstração, a falha acontece depois de duas linhas terem sido
+escritas no buffer do BufferedWriter. Elas estão no arquivo quando o catch o lê, o que
+mostra que o recurso foi fechado (e o buffer descarregado) mesmo com o erro.
+
+
+Uso de ferramentas de IA
+========================
+
+Fiz uso do Claude Code para revisar todo o codigo e ajudar com o scaffolding do
+projeto.
