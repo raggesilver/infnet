@@ -1,0 +1,10 @@
+TP3 — Sistema de estacionamento
+Paulo Queiroz
+
+Exercício 3 — Dynamic dispatch
+
+A lista guarda referências do tipo Veiculo, mas cada objeto conserva o seu
+tipo concreto em tempo de execução. Como CalcularValorPago é abstract e foi
+sobrescrito com override, a chamada é resolvida pela tabela de métodos
+virtuais do objeto, e não pelo tipo da variável. Assim, o avulso cobra por
+hora iniciada e o mensalista devolve a taxa fixa, sem casts nem condicionais.

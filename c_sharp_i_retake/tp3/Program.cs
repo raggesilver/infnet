@@ -33,5 +33,25 @@ internal static class Program
     {
       Console.WriteLine($"{vehicle.Placa}: {vehicle.MinutosPermanencia} min, valor {vehicle.CalcularValorPago():C2}");
     }
+
+    Console.WriteLine("\nExercício 3 — Receita do dia");
+    List<Veiculo> departed =
+    [
+      new VeiculoAvulso("QRS3T45", entryTime, "Carro", 200, 10),
+      new VeiculoMensalista("UVW6X78", entryTime, "Carro", 480, 250),
+      new VeiculoAvulso("YZA9B01", entryTime, "Moto", 30, 6),
+      new VeiculoMensalista("CDE2F34", entryTime, "Moto", 90, 150),
+      new VeiculoAvulso("GHI5J67", entryTime, "Utilitário", 310, 15)
+    ];
+
+    double revenue = 0;
+    foreach (Veiculo vehicle in departed)
+    {
+      double amount = vehicle.CalcularValorPago();
+      revenue += amount;
+      Console.WriteLine($"{vehicle.Placa}: {amount:C2}");
+    }
+
+    Console.WriteLine($"Receita total: {revenue:C2}");
   }
 }
