@@ -1,0 +1,62 @@
+TP3 — Sistema de estacionamento
+Paulo Queiroz
+
+Exercício 3 — Dynamic dispatch
+
+A lista guarda referências do tipo Veiculo, mas cada objeto conserva o seu
+tipo concreto em tempo de execução. Como CalcularValorPago é abstract e foi
+sobrescrito com override, a chamada é resolvida pela tabela de métodos
+virtuais do objeto, e não pelo tipo da variável. Assim, o avulso cobra por
+hora iniciada e o mensalista devolve a taxa fixa, sem casts nem condicionais.
+
+Exercício 5 — Expressões lambda
+
+A lambda é um bloco de código tratado como valor e passado como argumento:
+Sort recebe a regra de comparação e Find recebe a condição de busca. Como
+cada regra é curta e usada em um único lugar, escrevê-la junto da chamada
+evita criar um método nomeado só para isso e deixa o critério visível. Ela
+também pode capturar variáveis locais, como o valor mínimo da busca.
+
+Exercício 7 — Formas de passar comportamento
+
+Herança com override é adequada quando tipos da mesma família compartilham
+dados e cada um precisa da sua versão de uma operação: VeiculoAvulso e
+VeiculoMensalista são veículos e calculam CalcularValorPago de formas
+diferentes. Uma interface é melhor quando tipos sem relação de herança
+precisam cumprir o mesmo contrato: Veiculo e Reserva implementam
+IMonitoravel, e um painel pode consultar os dois com ObterStatus sem saber o
+que são. Delegates e eventos servem para entregar um comportamento como
+valor, sem criar um tipo para ele: Func<Veiculo, bool> troca o critério do
+filtro em uma linha, e o evento SaidaRegistrada deixa a Portaria, ou um
+futuro painel de faturamento, reagir à saída sem que Veiculo conheça quem
+está ouvindo.
+
+Exercício 9 — Padrão TryXxx
+
+Um valor mal digitado na planilha é uma situação esperada, que o retorno bool
+representa como parte normal do fluxo, obrigando quem chama a tratar os dois
+casos. Lançar e capturar exceções custa mais, por causa da criação do objeto
+e do rastreamento de pilha, e mistura erros previsíveis com falhas realmente
+excepcionais.
+
+Exercício 11 — Memória
+
+Um tipo de valor, como o double do valor pago, contém o próprio dado: atribuí-lo
+a outra variável cria uma cópia independente. Como variável local, costuma
+ficar na stack (ou em um registrador); como campo de um objeto, fica no heap,
+dentro dele. Já Veiculo é um tipo de referência: o objeto é alocado no heap e a
+variável guarda apenas uma referência, de modo que duas variáveis podem apontar
+para o mesmo veículo e enxergar as mesmas alterações. Quando um Veiculo deixa de
+ser alcançável por qualquer referência ativa, o garbage collector pode liberar a
+sua memória, em um momento que ele escolhe, sem liberação manual no código.
+
+PosicaoVaga é um struct porque representa um valor pequeno e imutável, formado
+por dois inteiros, em que duas posições com os mesmos números são a mesma
+posição. Como local, ele não exige uma alocação própria no heap nem trabalho do
+garbage collector; dentro de um array ou objeto, é armazenado junto do
+contêiner, e passa a ir para o heap separadamente apenas se sofrer boxing.
+
+Execução
+
+Com o SDK do .NET 10, execute dotnet run na pasta do projeto. O programa
+imprime as demonstrações dos onze exercícios em uma única execução.
