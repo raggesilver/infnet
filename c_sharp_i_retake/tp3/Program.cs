@@ -99,6 +99,24 @@ internal static class Program
       loggedGate.Observe(vehicle);
       vehicle.RegistrarSaida();
     }
+
+    Console.WriteLine("\nExercício 8 — Vaga indisponível");
+    var spots = new ControleVagas();
+
+    try
+    {
+      spots.RegistrarEntrada(hourlyVehicles[0], 7);
+      Console.WriteLine($"Entrada de {hourlyVehicles[0].Placa} registrada na vaga 7.");
+      spots.RegistrarEntrada(hourlyVehicles[1], 7);
+    }
+    catch (VagaIndisponivelException exception)
+    {
+      log($"Entrada recusada. {exception.Message} Escolha outra vaga.");
+    }
+    finally
+    {
+      Console.WriteLine("Tentativa de registro concluída.");
+    }
   }
 
   private static void PrintStatus(object entity)
