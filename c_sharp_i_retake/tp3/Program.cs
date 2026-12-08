@@ -73,6 +73,15 @@ internal static class Program
     Console.WriteLine(found is null
       ? $"Nenhum veículo com valor acima de {searchThreshold:C2}."
       : $"Primeiro veículo com valor acima de {searchThreshold:C2}: {found.Placa}");
+
+    Console.WriteLine("\nExercício 6 — Aviso de saída");
+    var gate = new Portaria(Console.WriteLine);
+    gate.Observe(hourlyVehicles);
+
+    foreach (VeiculoAvulso vehicle in hourlyVehicles)
+    {
+      vehicle.RegistrarSaida();
+    }
   }
 
   private static void PrintStatus(object entity)
