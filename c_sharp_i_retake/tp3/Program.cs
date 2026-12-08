@@ -21,5 +21,17 @@ internal static class Program
     {
       Console.WriteLine($"{vehicle.Placa}: {vehicle.MinutosPermanencia} min, valor {vehicle.CalcularValorPago():C2}");
     }
+
+    Console.WriteLine("\nExercício 2 — Avulso e mensalista");
+    Veiculo[] profiles =
+    [
+      new VeiculoAvulso("HIJ7K89", entryTime, "Carro", 61, 10),
+      new VeiculoMensalista("LMN0P12", entryTime, "Carro", 600, 250)
+    ];
+
+    foreach (Veiculo vehicle in profiles)
+    {
+      Console.WriteLine($"{vehicle.Placa}: {vehicle.MinutosPermanencia} min, valor {vehicle.CalcularValorPago():C2}");
+    }
   }
 }

@@ -1,8 +1,8 @@
 namespace Estacionamento.Models;
 
-public class Veiculo
+public abstract class Veiculo
 {
-  public Veiculo(string placa, DateTime horarioEntrada, string tipo, int minutosPermanencia)
+  protected Veiculo(string placa, DateTime horarioEntrada, string tipo, int minutosPermanencia)
   {
     Placa = placa;
     HorarioEntrada = horarioEntrada;
@@ -14,4 +14,6 @@ public class Veiculo
   public DateTime HorarioEntrada { get; }
   public string Tipo { get; }
   public int MinutosPermanencia { get; }
+
+  public abstract double CalcularValorPago();
 }

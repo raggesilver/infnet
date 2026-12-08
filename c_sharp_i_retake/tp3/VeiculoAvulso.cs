@@ -15,7 +15,7 @@ public class VeiculoAvulso : Veiculo
     _hourlyRate = hourlyRate;
   }
 
-  public double CalcularValorPago()
+  public override double CalcularValorPago()
   {
     int startedHours = MinutosPermanencia / 60 + (MinutosPermanencia % 60 > 0 ? 1 : 0);
     return startedHours * _hourlyRate;
