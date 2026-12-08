@@ -8,3 +8,11 @@ tipo concreto em tempo de execução. Como CalcularValorPago é abstract e foi
 sobrescrito com override, a chamada é resolvida pela tabela de métodos
 virtuais do objeto, e não pelo tipo da variável. Assim, o avulso cobra por
 hora iniciada e o mensalista devolve a taxa fixa, sem casts nem condicionais.
+
+Exercício 5 — Expressões lambda
+
+A lambda é um bloco de código tratado como valor e passado como argumento:
+Sort recebe a regra de comparação e Find recebe a condição de busca. Como
+cada regra é curta e usada em um único lugar, escrevê-la junto da chamada
+evita criar um método nomeado só para isso e deixa o critério visível. Ela
+também pode capturar variáveis locais, como o valor mínimo da busca.

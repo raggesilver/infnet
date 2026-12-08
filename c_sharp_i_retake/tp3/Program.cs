@@ -58,6 +58,21 @@ internal static class Program
     PrintStatus(departed[0]);
     PrintStatus(new Reserva("KLM8N90", 12, entryTime.AddDays(1)));
     PrintStatus("um texto qualquer");
+
+    Console.WriteLine("\nExercício 5 — Ordenação e busca");
+    departed.Sort((first, second) => second.CalcularValorPago().CompareTo(first.CalcularValorPago()));
+    Console.WriteLine("Por valor pago (maior para menor):");
+    departed.ForEach(vehicle => Console.WriteLine($"{vehicle.Placa}: {vehicle.CalcularValorPago():C2}"));
+
+    departed.Sort((first, second) => second.MinutosPermanencia.CompareTo(first.MinutosPermanencia));
+    Console.WriteLine("Por permanência (maior para menor):");
+    departed.ForEach(vehicle => Console.WriteLine($"{vehicle.Placa}: {vehicle.MinutosPermanencia} min"));
+
+    double searchThreshold = 100;
+    Veiculo? found = departed.Find(vehicle => vehicle.CalcularValorPago() > searchThreshold);
+    Console.WriteLine(found is null
+      ? $"Nenhum veículo com valor acima de {searchThreshold:C2}."
+      : $"Primeiro veículo com valor acima de {searchThreshold:C2}: {found.Placa}");
   }
 
   private static void PrintStatus(object entity)
