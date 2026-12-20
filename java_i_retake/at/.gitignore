@@ -1,0 +1,5 @@
+out/
+*.class
+historico_operacoes.txt
+roteiro_video.md
+*.zip
